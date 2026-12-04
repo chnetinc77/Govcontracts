@@ -3,32 +3,192 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UK Bid Dashboard</title>
+  <title>GovBid | UK Public Sector AI Opportunities</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1a1a1a; }
-    h1 { font-size: 1.4rem; }
-    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
-    th { background: #f5f5f5; }
-    a { color: #0a5bd3; }
-    select { font-size: 0.9rem; }
-    .muted { color: #777; }
-    #msg { margin: 1rem 0; color: #b00020; }
+    :root {
+      --bg: #050806;
+      --panel: #0b120d;
+      --text: #e9f7ec;
+      --muted: #97a89b;
+      --accent: #7cff5b;
+      --accent-dim: rgba(124, 255, 91, 0.35);
+      --danger: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #0d1f10 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 1.25rem;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 18px rgba(124, 255, 91, 0.45);
+    }
+    .divider { width: 1px; height: 2.2rem; background: var(--accent-dim); }
+    .tagline {
+      font-size: 0.72rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .badge {
+      display: inline-block;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: 0.6rem 1.1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      box-shadow: 0 0 14px rgba(124, 255, 91, 0.35);
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 7vw, 3.6rem);
+      line-height: 1.05;
+      margin: 0 0 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    h1 .accent {
+      color: var(--accent);
+      text-shadow: 0 0 24px rgba(124, 255, 91, 0.35);
+    }
+    .lede {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 42rem;
+      margin: 0 0 1.5rem;
+    }
+    .buttons { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .btn {
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      padding: 0.8rem 1.4rem;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(124, 255, 91, 0.25);
+      text-decoration: none;
+    }
+    .btn.ghost {
+      border-color: #8a8f8b;
+      color: var(--text);
+      box-shadow: none;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--accent-dim);
+      border-radius: 6px;
+      padding: 1rem;
+      box-shadow: 0 0 30px rgba(124, 255, 91, 0.08);
+      overflow-x: auto;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.8rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .count { color: var(--muted); font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 760px; }
+    th {
+      text-align: left;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      padding: 0.7rem 0.6rem;
+      border-bottom: 1px solid var(--accent-dim);
+    }
+    td {
+      padding: 0.8rem 0.6rem;
+      border-bottom: 1px solid #1a2a1e;
+      vertical-align: top;
+    }
+    tr:hover td { background: rgba(124, 255, 91, 0.04); }
+    td a { color: var(--accent); text-decoration: none; }
+    td a:hover { text-decoration: underline; }
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--accent-dim);
+      border-radius: 4px;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.88rem;
+    }
+    .muted { color: var(--muted); }
+    #msg { color: var(--danger); margin: 0.8rem 0; min-height: 1.2rem; }
+    footer {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
   </style>
 </head>
 <body>
-  <h1>UK Public Sector AI Opportunities</h1>
-  <p class="muted" id="count"></p>
-  <div id="msg"></div>
-  <table>
-    <thead>
-      <tr>
-        <th>Title</th><th>Buyer</th><th>Value (GBP)</th><th>Deadline</th>
-        <th>Stage</th><th>Keywords</th><th>Bid status</th>
-      </tr>
-    </thead>
-    <tbody id="rows"></tbody>
-  </table>
+  <header>
+    <div class="logo">GB</div>
+    <div class="divider"></div>
+    <div class="tagline">Gov<br>Contracts</div>
+  </header>
+
+  <div class="badge">Public sector AI</div>
+  <h1>Winnable <span class="accent">AI bids</span><br>from UK government</h1>
+  <p class="lede">
+    Live notices from Find a Tender, filtered for AI and data work in IT and data
+    procurement categories. Track each opportunity from new to submitted.
+  </p>
+  <div class="buttons">
+    <a class="btn" href="https://www.find-tender.service.gov.uk/" target="_blank" rel="noopener noreferrer">Open Find a Tender &rarr;</a>
+    <a class="btn ghost" href="#notices">View notices</a>
+  </div>
+
+  <section class="panel" id="notices">
+    <div class="panel-head">
+      <h2>Opportunities</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="msg"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th><th>Buyer</th><th>Value (GBP)</th><th>Deadline</th>
+          <th>Stage</th><th>Keywords</th><th>Bid status</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <footer>GovBid dashboard &middot; data from Find a Tender (OCDS)</footer>
+
   <script>
     const STATUSES = ["new", "bid", "no_bid", "submitted", "won", "lost"];
     const msg = document.getElementById("msg");
@@ -50,6 +210,15 @@
       const tbody = document.getElementById("rows");
       tbody.textContent = "";
       document.getElementById("count").textContent = `${notices.length} notices`;
+      if (notices.length === 0) {
+        const tr = document.createElement("tr");
+        const td = cell("No notices yet. They appear here after the daily import runs.");
+        td.colSpan = 7;
+        td.className = "muted";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
       for (const n of notices) {
         const tr = document.createElement("tr");
         const titleTd = document.createElement("td");
