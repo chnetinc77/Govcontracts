@@ -1,0 +1,36 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  contabo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy backend to Contabo
+        uses: easingthemes/ssh-deploy@v5.1.0
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.CONTABO_SSH_KEY }}
+          REMOTE_HOST: ${{ secrets.CONTABO_HOST }}
+          REMOTE_USER: ${{ secrets.CONTABO_USER }}
+          SOURCE: "ingest/ api-server/ requirements.txt"
+          TARGET: /root/uk-bid-system
+          ARGS: "-avz --exclude data --exclude logs --exclude .venv"
+
+      - name: Install dependencies and restart API
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.CONTABO_HOST }}
+          username: ${{ secrets.CONTABO_USER }}
+          key: ${{ secrets.CONTABO_SSH_KEY }}
+          script: |
+            cd /root/uk-bid-system
+            .venv/bin/pip install -q -r requirements.txt fastapi uvicorn
+            systemctl restart bid-api || true
+
+# The Vercel dashboard is not deployed from this workflow. In Vercel, connect
+# this GitHub repo with Root Directory set to "dashboard", and Vercel redeploys
+# on every push to main.
