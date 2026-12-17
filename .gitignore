@@ -3,3 +3,9 @@ data/
 logs/
 *.db
 __pycache__/
+.venv/
+data/
+logs/
+*.db
+__pycache__/
+.env
